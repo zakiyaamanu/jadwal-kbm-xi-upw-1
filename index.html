@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jadwal Pelajaran XI UPW 1</title>
+
+    <!-- BOOTSTRAP 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- STYLE TAMBAHAN -->
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(to right, #3ec9c1, #e4f28a);
+            border-radius: 12px;
+        }
+
+        .foto-guru {
+            width: 55px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .break-row {
+            background: linear-gradient(to right, #3ec9c1, #e4f28a);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .hari-btn.active {
+            background-color: #ffc107 !important;
+            color: black !important;
+        
+        }
+
+        .table-striped > tbody > tr.break-row > td {
+        background: linear-gradient(to right, #3ec9c1, #e4f28a) !important;
+        font-weight: 700;
+        color: #000;
+        text-align: center;
+    }
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="container my-4">
+    <div class="header p-3 shadow d-flex align-items-center gap-3">
+        <img src="logo-smk.png" width="60">
+        <div class="flex-grow-1 fw-bold fs-5 text-center text-md-start">
+            JADWAL PELAJARAN XI UPW 1
+        </div>
+        <div class="fw-semibold small text-end">
+            <strong>Tahun Pelajaran 2025/2026</strong>
+        </div>
+    </div>
+</div>
+
+<!-- KONTEN -->
+<div class="container bg-white p-4 rounded shadow">
+
+    <!-- TOMBOL HARI -->
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <button class="btn btn-info hari-btn active" data-hari="Senin"><strong>Senin</strong></button>
+        <button class="btn btn-info hari-btn" data-hari="Selasa"><strong>Selasa</strong></button>
+        <button class="btn btn-info hari-btn" data-hari="Rabu"><strong>Rabu</strong></button>
+        <button class="btn btn-info hari-btn" data-hari="Kamis"><strong>Kamis</strong></button>
+        <button class="btn btn-info hari-btn" data-hari="Jumat"><strong>Jumat</strong></button>
+    </div>
+
+    <!-- TABEL RESPONSIVE -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle text-center">
+            <thead class="table-success">
+                <tr>
+                    <th>Jam Ke</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Jam Pelajaran</th>
+                    <th>Nama Guru</th>
+                    <th>Nomor HP</th>
+                    <th>Foto</th>
+                </tr>
+            </thead>
+            <tbody id="jadwalBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center mt-4 p-3 header">
+    <strong>Developer Zakiya XI TKJ 1</strong><br>
+    www.smkn1kupang.sch.id
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+const dataJadwal = { /* ISI DATA PERSIS PUNYAMU, TIDAK DIUBAH */ 
+    "Senin":[
+        {jam:"1-3",mapel:"Bahasa Indonesia",waktu:"07:15 - 09:15",guru:"Rosalia Meo, S.Pd",hp:"081238460397",foto:"ibu-ros.jpeg"},
+        {break:"Break Time 1 | 09:15 - 10:05"},
+        {jam:"4-6",mapel:"Kons. ULW 1 (Tour Planning 1)",waktu:"10:05 - 12:05",guru:"Juliana L. Kuhurima, SP., M.SI",hp:"085239288492",foto:"mam-liana.png"},
+        {break:"Break Time 2 | 12:05 - 12:35"},
+        {jam:"7",mapel:"Kons. ULW 1 (Tour Planning 1)",waktu:"12:35 - 13:15",guru:"Juliana L. Kuhurima, SP., M.SI",hp:"085239288492",foto:"mam-liana.png"},
+        {jam:"8-10",mapel:"Pendidikan Agama dan Budi Pekerti",waktu:"13:15 - 15:15",guru:"Dewi Indri, S.Pd",hp:"082247562239",foto:"ibu-dewi.jpeg"}
+    ],
+    
+    "Selasa": [
+        { jam: "1-3", mapel: "Kons. ULW 4 (MICE)", waktu: "07:15 - 09:15", guru: "Selly Mariana Adu, S.Pd", hp: "081238654678", foto: "mam-selly.jpeg" },
+        { break: "Break Time 1 | 09:15 - 10:05" },
+        { jam: "4", mapel: "Kons. ULW 4 (MICE)", waktu: "10:05 - 10:45", guru: "Selly Mariana Adu, S.Pd", hp: "081238654678", foto: "mam-selly.jpeg" },
+        { jam: "5-6", mapel: "Matematika", waktu: "10:45 - 12:05", guru: "Aldriana Welhelmina Adoe, S.SI", hp: "085239052023", foto: "ibu-aldriana.jpeg" },
+        { break: "Break Time 2 | 12:05 - 12:35" },
+        { jam: "7", mapel: "Matematika", waktu: "12:35 - 13:15", guru: "Aldriana Welhelmina Adoe, S.SI", hp: "085239052023", foto: "ibu-aldriana.jpeg" },
+        { jam: "8-10", mapel: "Kons. ULW 3 (Ticketing)", waktu: "13:15 - 15:15", guru: "Eny Felisitas Nahak, S.Pd", hp: "082147287864", foto: "mam-eny.jpeg" }
+    ],
+
+    "Rabu": [
+        { jam: "1-3", mapel: "Kons. ULW 5 (Tour Planning 2)", waktu: "07:15 - 09:15", guru: "Nikolas Thon, S.Par", hp: "082145955226", foto: "pak-niko.jpeg" },
+        { break: "Break Time 1 | 09:15 - 10:05" },
+        { jam: "4-6", mapel: "Kreatifitas, Inovasi dan Kewirausahaan", waktu: "10:05 - 12:05", guru: "Endang Sudarsono, S.Pd", hp: "085239327280", foto: "ibu-endang.jpeg" },
+        { break: "Break Time 2 | 12:05 - 12:35" },
+        { jam: "7-8", mapel: "Kreatifitas, Inovasi dan Kewirausahaan", waktu: "12:35 - 13:55", guru: "Endang Sudarsono, S.Pd", hp: "085239327280", foto: "ibu-endang.jpeg" },
+        { jam: "9-10", mapel: "PPKN", waktu: "13:55 - 15:15", guru: "Hendry Marlene, S.Pd", hp: "081339356357", foto: "ibu-hendry.jpeg" }
+    ],
+
+    "Kamis": [
+        { jam: "1-3", mapel: "Kons. ULW 2 (Tour Guiding)", waktu: "07:15 - 09:15", guru: "Adriana K. Parera, S.Pd. M.Par", hp: "085253106017", foto: "mam-adriana.jpeg" },
+        { break: "Break Time 1 | 09:15 - 10:05" },
+        { jam: "4", mapel: "Kons. ULW 2 (Tour Guiding)", waktu: "10:05 - 10:45", guru: "Adriana K. Parera, S.Pd. M.Par", hp: "085253106017", foto: "mam-adriana.jpeg" },
+        { jam: "5-6", mapel: "Bahasa Inggris", waktu: "10:45 - 12:05", guru: "Adriana K. Parera, S.Pd. M.Par", hp: "085253106017", foto: "mam-adriana.jpeg" },
+        { break: "Break Time 2 | 12:05 - 12:35" },
+        { jam: "7-8", mapel: "Bahasa Inggris", waktu: "12:35 - 13:55", guru: "Adriana K. Parera, S.Pd. M.Par", hp: "085253106017", foto: "mam-adriana.jpeg" },
+        { jam: "9-10", mapel: "Sejarah Indonesia", waktu: "13:55 - 15:15", guru: "Rosalin Thene, S.Pd", hp: "082341133838", foto: "ibu-thene.jpeg" }
+    ],
+
+    "Jumat": [
+        { jam: "1-2", mapel: "PJOK", waktu: "07:15 - 08:35", guru: "Karlos Balle, S.Pd", hp: "085239491277", foto: "pak-karlos.jpeg" },
+        { jam: "3", mapel: "Public Relation (MP)", waktu: "08:35 - 09:15", guru: "Adelbertha Bebby C. Fongo, S.Pd", hp: "082236223314", foto: "miss-bebby.jpeg" },
+        { break: "Break Time 1 | 09:15 - 10:05" },
+        { jam: "4-6", mapel: "Public Relation (MP)", waktu: "10:05 - 12:05", guru: "Adelbertha Bebby C. Fongo, S.Pd", hp: "082236223314", foto: "miss-bebby.jpeg" }
+    ]
+};
+
+function formatWaLink(nomor, guru, mapel, waktu) {
+    let phone = nomor.replace(/[^0-9]/g,"");
+    if (phone.startsWith("0")) phone = "62" + phone.substring(1);
+    const pesan = `Salam sejahtera Ibu/Bapak ${guru}, ingin mengingatkan waktunya mengajar mata pelajaran ${mapel} pada jam ${waktu} di kelas XI ULW 1.`;
+    return `<a href="https://wa.me/${phone}?text=${encodeURIComponent(pesan)}" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="28">
+        </a>`;
+}
+
+function loadJadwal(hari){
+    const tbody = document.getElementById("jadwalBody");
+    tbody.innerHTML = "";
+    dataJadwal[hari].forEach(item=>{
+        if(item.break){
+            tbody.innerHTML += `<tr class="break-row"><td colspan="6">${item.break}</td></tr>`;
+        } else {
+            tbody.innerHTML += `
+            <tr>
+                <td>${item.jam}</td>
+                <td>${item.mapel}</td>
+                <td>${item.waktu}</td>
+                <td>${item.guru}</td>
+                <td>${formatWaLink(item.hp,item.guru,item.mapel,item.waktu)}</td>
+                <td><img src="${item.foto}" class="foto-guru"></td>
+            </tr>`;
+        }
+    });
+}
+
+loadJadwal("Senin");
+
+document.querySelectorAll(".hari-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        document.querySelectorAll(".hari-btn").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        loadJadwal(btn.dataset.hari);
+    });
+});
+</script>
+
+</body>
+</html>
